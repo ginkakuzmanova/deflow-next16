@@ -14,23 +14,21 @@ const JobLocation = ({ job_country, job_city, job_state }: JobLocationProps) => 
   return (
     <div className="background-light800_dark400 flex items-center justify-end gap-2 rounded-2xl px-3 py-1.5">
       <Image
-        src={`https://flagsapi.com/${job_country}/flat/64.png`}
-        alt="country symbol"
+        src={job_country ? `https://flagsapi.com/${job_country}/flat/64.png` : "/icons/carbon-location.svg"}
+        alt=""
         width={16}
         height={16}
         className="rounded-full"
       />
 
       <p className="body-medium text-dark400_light700">
-        {job_city && `${job_city}, `}
-        {job_state && `${job_state}, `}
-        {job_country && `${job_country}`}
+        {[job_city, job_state, job_country].filter(Boolean).join(", ")}
       </p>
     </div>
   );
 };
 
-const JobCard = ({ job }: { job: Job }) => {
+const JobCard = ({ job, showApplyLink = true }: { job: Job; showApplyLink?: boolean }) => {
   const {
     employer_logo,
     employer_website,
@@ -91,11 +89,13 @@ const JobCard = ({ job }: { job: Job }) => {
             </div>
           </div>
 
-          <Link href={job_apply_link ?? "/jobs"} target="_blank" className="flex items-center gap-2">
-            <p className="body-semibold primary-text-gradient">View job</p>
+          {showApplyLink && (
+            <Link href={job_apply_link ?? "/jobs"} target="_blank" className="flex items-center gap-2">
+              <p className="body-semibold primary-text-gradient">View job</p>
 
-            <Image src="/icons/arrow-up-right.svg" alt="arrow up right" width={20} height={20} />
-          </Link>
+              <Image src="/icons/arrow-up-right.svg" alt="arrow up right" width={20} height={20} />
+            </Link>
+          )}
         </div>
       </div>
     </section>
